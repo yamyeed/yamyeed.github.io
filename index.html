@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Megan (yamyeed) — AI Agent &amp; Local-first Tools</title>
+  <meta name="description" content="Portfolio of Megan (yamyeed): AI Agent / MCP Engineering, Claude Code Skills, and Local-first Productivity Tools.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>yamyeed</span>
+      </a>
+      <nav class="header-actions" aria-label="Controls">
+        <button id="lang-toggle" class="icon-btn" type="button" aria-label="Switch language">EN</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">☀️</button>
+        <a id="github-nav-link" class="primary-link" href="https://github.com/yamyeed" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <p class="eyebrow" id="hero-eyebrow">OPEN SOURCE PORTFOLIO</p>
+      <h1 id="hero-title">Megan <span class="muted">(@yamyeed)</span></h1>
+      <p class="hero-tagline" id="hero-tagline"></p>
+      <p class="hero-bio" id="hero-bio"></p>
+
+      <div class="hero-metrics">
+        <div class="metric">
+          <span class="metric-value" id="metric-repos">—</span>
+          <span class="metric-label" id="metric-repos-label">开源项目</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">3</span>
+          <span class="metric-label" id="metric-focus-label">核心方向</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">MIT</span>
+          <span class="metric-label" id="metric-license-label">开源协议</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters-bar" aria-label="Project categories">
+      <div class="filter-pills" role="tablist">
+        <button class="pill active" type="button" data-category="all" id="filter-all">全部</button>
+        <button class="pill" type="button" data-category="agent" id="filter-agent">AI Agent &amp; MCP</button>
+        <button class="pill" type="button" data-category="skills" id="filter-skills">Claude Skills</button>
+        <button class="pill" type="button" data-category="tools" id="filter-tools">本地效率工具</button>
+      </div>
+      <span class="result-count" id="result-count"></span>
+    </section>
+
+    <section class="projects-grid" id="projects-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-note">Built with zero-dependency static HTML/CSS/JS · Hosted on GitHub Pages</p>
+      <a href="https://github.com/yamyeed/yamyeed.github.io" target="_blank" rel="noopener noreferrer" id="footer-source">Source ↗</a>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

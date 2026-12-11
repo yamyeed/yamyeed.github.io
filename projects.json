@@ -1,0 +1,189 @@
+{
+  "profile": {
+    "name": "Megan",
+    "handle": "yamyeed",
+    "githubUrl": "https://github.com/yamyeed",
+    "tagline": {
+      "zh": "AI Agent / MCP 工程 & 本地优先效率工具构建者",
+      "en": "AI Agent / MCP Engineering & Local-first Productivity Tools Builder"
+    },
+    "bio": {
+      "zh": "关注多智能体确定性护栏（Harness / Guardrails）、可落地的 AI 应用产品化，以及不依赖云端黑盒的本地效率工具与 Claude Code Skills。",
+      "en": "Focused on deterministic guardrails for multi-agent harnesses, productized AI workflows, local-first media/productivity pipelines, and zero-dependency Claude Code Skills."
+    }
+  },
+  "projects": [
+    {
+      "id": "mcp-orchestrator-demo",
+      "category": "agent",
+      "featured": true,
+      "title": {
+        "zh": "MCP Orchestrator Demo",
+        "en": "MCP Orchestrator Demo"
+      },
+      "summary": {
+        "zh": "最小可运行多智能体 Harness：3 个隔离 MCP Server + 确定性规则放行层（approve / needs_human / reject）+ 12 项不变量测试，将事实检索与放行权限彻底解耦。",
+        "en": "Minimal multi-agent MCP harness with 3 isolated MCP servers, deterministic release authority (approve / needs_human / reject), and 12 invariant tests."
+      },
+      "highlight": {
+        "zh": "模型负责取事实与解释，放行权归确定性规则层",
+        "en": "Deterministic policy authority + persistent human approval queue"
+      },
+      "tags": ["Python", "MCP", "Multi-Agent", "Pytest CI"],
+      "repoUrl": "https://github.com/yamyeed/mcp-orchestrator-demo"
+    },
+    {
+      "id": "nl2sql-langgraph-agent",
+      "category": "agent",
+      "featured": true,
+      "title": {
+        "zh": "NL2SQL LangGraph Agent",
+        "en": "NL2SQL LangGraph Agent"
+      },
+      "summary": {
+        "zh": "基于 LangGraph 的安全可观测 NL2SQL 智能体：包含 sqlglot AST 只读校验、EXPLAIN 查询成本拦截、3 次自愈重试环、高危 SQL 人工审批与 JSONL 审计日志。",
+        "en": "Safe, observable NL2SQL agent built with LangGraph featuring SQL AST read-only guards, EXPLAIN cost checks, self-healing retries, and human-in-the-loop approval."
+      },
+      "highlight": {
+        "zh": "AST 只读防护 + EXPLAIN 拦截 + Human-in-the-loop",
+        "en": "SQL AST Guard + EXPLAIN Cost Check + Retry Loop"
+      },
+      "tags": ["LangGraph", "LangChain", "SQL", "sqlglot"],
+      "repoUrl": "https://github.com/yamyeed/nl2sql-langgraph-agent"
+    },
+    {
+      "id": "ai-reading-coach",
+      "category": "agent",
+      "featured": true,
+      "title": {
+        "zh": "AI 带读教练 (AI Reading Coach)",
+        "en": "AI Reading Coach"
+      },
+      "summary": {
+        "zh": "按读者画像对技术书籍做个性化章节裁剪与 15 分钟每日领读的 Web 应用。支持多书书架、流式生成、概念卡片抽取与深浅主题切换，自带 36 个 Vitest 单测。",
+        "en": "Personalized technical book reading coach with chapter triage, 15-minute daily briefs, concept cards, local persistence, optional Agent HTTP adapter, and 36 Vitest unit tests."
+      },
+      "highlight": {
+        "zh": "协议化 Agent 接入 + 离线本地引擎 + 36 项单测",
+        "en": "Protocol-based Agent Adapter + Offline Engine + 36 Tests"
+      },
+      "tags": ["React 19", "TypeScript", "Vite", "Vitest"],
+      "repoUrl": "https://github.com/yamyeed/ai-reading-coach"
+    },
+    {
+      "id": "video-to-subtitles",
+      "category": "tools",
+      "featured": true,
+      "title": {
+        "zh": "Video to Subtitles",
+        "en": "Video to Subtitles"
+      },
+      "summary": {
+        "zh": "面向中文长内容的本地优先音视频转字幕与文稿管线（Apple Silicon）：30s 分窗语种检测解决中英混杂误判，词级时间戳 + 双守卫补标点与幻觉过滤。",
+        "en": "Local-first video/audio to subtitle & transcript pipeline on Apple Silicon: chunked mixed-language mlx-whisper ASR, word-timestamp punctuation restoration, and hallucination filtering."
+      },
+      "highlight": {
+        "zh": "分窗语种重转 + 词级停顿补标点 + 校对清单",
+        "en": "Mixed-language chunked ASR + Word-timestamp punctuation"
+      },
+      "tags": ["Python", "mlx-whisper", "Apple Silicon", "ASR"],
+      "repoUrl": "https://github.com/yamyeed/video-to-subtitles"
+    },
+    {
+      "id": "weread-ai-brain",
+      "category": "skills",
+      "featured": true,
+      "title": {
+        "zh": "WeRead AI Brain（微信读书阅读外脑）",
+        "en": "WeRead AI Brain"
+      },
+      "summary": {
+        "zh": "将微信读书官方接口数据转化为 12 周打卡热力图、24h 阅读脑波、WeRead-MBTI 阅读灵魂卡片与 AI 认知盲区诊断的 Claude Code Skill + 可视化看板。",
+        "en": "WeChat Read AI companion combining an official API collector, interactive analytics dashboard (12-week heatmap, 24h brainwave, WeRead-MBTI), and AI knowledge synthesis."
+      },
+      "highlight": {
+        "zh": "附带在线交互式数据看板 Demo",
+        "en": "Includes live interactive dashboard preview"
+      },
+      "tags": ["Claude Code Skill", "Dashboard", "HTML/JS", "WeRead"],
+      "repoUrl": "https://github.com/yamyeed/weread-ai-brain",
+      "demoUrl": "https://yamyeed.github.io/weread-ai-brain/"
+    },
+    {
+      "id": "gwy-photo-tool-mac",
+      "category": "tools",
+      "featured": true,
+      "title": {
+        "zh": "国考「照片处理工具」Mac 方案",
+        "en": "GWY Photo Tool for Mac"
+      },
+      "summary": {
+        "zh": "在 Apple Silicon Mac 上通过 Wine 11 原生运行国考官方 Windows 照片审核工具，免虚拟机免 Windows，提供一键自动化脚本与离线整包。",
+        "en": "Run the official Windows civil-service exam photo verification tool natively on Apple Silicon Macs via Wine 11 without a VM."
+      },
+      "highlight": {
+        "zh": "macOS 实测通过 + 官方 CDN SHA-256 校验",
+        "en": "Verified on macOS + SHA-256 checksummed official binary"
+      },
+      "tags": ["Shell", "macOS", "Wine 11", "Apple Silicon"],
+      "repoUrl": "https://github.com/yamyeed/gwy-photo-tool-mac"
+    },
+    {
+      "id": "deskbot-interaction",
+      "category": "agent",
+      "featured": false,
+      "title": {
+        "zh": "Deskbot Interaction",
+        "en": "Deskbot Interaction"
+      },
+      "summary": {
+        "zh": "桌面智能助手交互管理骨架：基于 Ports & Adapters 解耦业务能力，内置手势使能守卫与日程写回显式确认状态机。",
+        "en": "SDK-decoupled desktop robot assistant interaction state machine with ports abstraction, gesture enablement guards, and explicit confirmation gates."
+      },
+      "highlight": {
+        "zh": "零外部依赖状态机 + 显式写回确认边界",
+        "en": "Zero-dependency state machine + explicit confirmation gate"
+      },
+      "tags": ["Python", "Robotics", "State Machine", "Unittest CI"],
+      "repoUrl": "https://github.com/yamyeed/deskbot-interaction"
+    },
+    {
+      "id": "shutong-skill",
+      "category": "skills",
+      "featured": false,
+      "title": {
+        "zh": "AI 书童 (Shutong Skill)",
+        "en": "Shutong Learning Skill"
+      },
+      "summary": {
+        "zh": "面向 Claude Code 的私人学习陪伴 Skill：覆盖书架管理、伴读答疑、模拟出题考试、文书代笔与情报收集，全部沉淀至本地 Obsidian。",
+        "en": "A Claude Code personal study companion skill for bookshelf tracking, Socratic Q&A, mock quizzes, writing assistance, and local Obsidian knowledge capture."
+      },
+      "highlight": {
+        "zh": "全量本地 Obsidian 存储，零外部绑定",
+        "en": "Local-first Obsidian vault integration"
+      },
+      "tags": ["Claude Code Skill", "Obsidian", "Learning"],
+      "repoUrl": "https://github.com/yamyeed/shutong.skill"
+    },
+    {
+      "id": "nutrition-advisor",
+      "category": "skills",
+      "featured": false,
+      "title": {
+        "zh": "科学营养顾问 Skill",
+        "en": "Nutrition Advisor Skill"
+      },
+      "summary": {
+        "zh": "零依赖单文件 Claude Code 营养学 Skill：涵盖 BMR/TDEE 代谢计算、生理周期五阶段动态热量调整、间歇性断食与餐食模板。",
+        "en": "Zero-dependency, single-file Claude Code skill covering BMR/TDEE calculations, cycle-aware nutrition, intermittent fasting, and meal planning."
+      },
+      "highlight": {
+        "zh": "零依赖单文件 SKILL.md",
+        "en": "Zero-dependency single-file skill"
+      },
+      "tags": ["Claude Code Skill", "Nutrition", "Prompt Design"],
+      "repoUrl": "https://github.com/yamyeed/nutrition-advisor"
+    }
+  ]
+}
