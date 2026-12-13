@@ -1,22 +1,23 @@
 # yamyeed.github.io
 
-Personal portfolio site for **Megan (`yamyeed`)**, hosted on GitHub Pages at **https://yamyeed.github.io**.
+**Megan (`@yamyeed`) 开源项目目录 / Open Source Project Index**
 
-Zero build step, zero framework runtime — pure static HTML/CSS/JS driven by `projects.json`.
+🌐 **Live Site**: [https://yamyeed.github.io](https://yamyeed.github.io)
+💼 **Delivery Portfolio & CV / 交付作品集与简历**: [https://myportfolio.megai.top](https://myportfolio.megai.top)
 
-## 如何更新作品集 / How to Update
+---
 
-只需修改 [`projects.json`](projects.json) 并推送到 `main` 分支，GitHub Pages 会自动重新部署（通常 30 秒内生效）：
+这是一个面向开源仓库的轻量静态导航页，收录我在 **AI Agent / MCP 工程**、**Claude Code Skills** 与 **本地优先效率工具** 方向的公开项目、在线 Demo 与对应交付案例入口。
 
-```bash
-# 1. 编辑 projects.json 新增或修改项目条目
-# 2. 推送到 main
-git add projects.json
-git commit -m "docs: add new project"
-git push origin main
-```
+A lightweight, zero-build static index of Megan's open-source repositories, live demos, and engineering case studies across AI Agent / MCP harnesses, Claude Code Skills, and local-first tools.
 
-本地预览（可选）：
+## 结构说明 / Overview
+
+- 纯静态 HTML / CSS / JavaScript 实现，零构建依赖、零第三方运行时；
+- 支持中英文双语切换、深浅色主题切换与项目分类筛选；
+- 项目元数据统一由 [`projects.json`](projects.json) 驱动。
+
+## 本地预览 / Local Preview
 
 ```bash
 python3 -m http.server 8000
