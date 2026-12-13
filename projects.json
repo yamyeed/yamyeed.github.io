@@ -4,12 +4,12 @@
     "handle": "yamyeed",
     "githubUrl": "https://github.com/yamyeed",
     "tagline": {
-      "zh": "AI Agent / MCP 工程 & 本地优先效率工具构建者",
-      "en": "AI Agent / MCP Engineering & Local-first Productivity Tools Builder"
+      "zh": "AI 应用交付工程师 · 开源项目与代码目录",
+      "en": "AI Application Delivery Engineer · Open Source Projects & Code"
     },
     "bio": {
-      "zh": "关注多智能体确定性护栏（Harness / Guardrails）、可落地的 AI 应用产品化，以及不依赖云端黑盒的本地效率工具与 Claude Code Skills。",
-      "en": "Focused on deterministic guardrails for multi-agent harnesses, productized AI workflows, local-first media/productivity pipelines, and zero-dependency Claude Code Skills."
+      "zh": "主站 myportfolio.megai.top 展示有偿交付案例、评测证据与简历；这里集中收录我的公开源码仓库、AI Agent 护栏原型、Claude Code Skills 与本地效率工具。",
+      "en": "Main site myportfolio.megai.top covers paid delivery cases, evaluation evidence, and CV; this index curates my public repositories, AI agent guardrails, Claude Code Skills, and local-first tools."
     }
   },
   "projects": [
@@ -30,7 +30,11 @@
         "en": "Deterministic policy authority + persistent human approval queue"
       },
       "tags": ["Python", "MCP", "Multi-Agent", "Pytest CI"],
-      "repoUrl": "https://github.com/yamyeed/mcp-orchestrator-demo"
+      "repoUrl": "https://github.com/yamyeed/mcp-orchestrator-demo",
+      "caseStudyUrl": {
+        "zh": "https://myportfolio.megai.top/evidence/mcp-server.html?lang=zh",
+        "en": "https://myportfolio.megai.top/evidence/mcp-server.html?lang=en"
+      }
     },
     {
       "id": "nl2sql-langgraph-agent",
@@ -49,7 +53,11 @@
         "en": "SQL AST Guard + EXPLAIN Cost Check + Retry Loop"
       },
       "tags": ["LangGraph", "LangChain", "SQL", "sqlglot"],
-      "repoUrl": "https://github.com/yamyeed/nl2sql-langgraph-agent"
+      "repoUrl": "https://github.com/yamyeed/nl2sql-langgraph-agent",
+      "caseStudyUrl": {
+        "zh": "https://myportfolio.megai.top/evidence/text2sql-agent.html?lang=zh",
+        "en": "https://myportfolio.megai.top/evidence/text2sql-agent.html?lang=en"
+      }
     },
     {
       "id": "ai-reading-coach",

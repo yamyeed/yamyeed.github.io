@@ -125,6 +125,12 @@ body {
   transform: translateY(-1px);
 }
 
+.accent-link {
+  border-color: var(--border-strong);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .hero {
   padding: 56px 0 36px;
 }
@@ -338,6 +344,10 @@ body {
 
 .card-link.demo {
   color: var(--emerald);
+}
+
+.card-link.case {
+  color: var(--text-muted);
 }
 
 .card-link:hover {

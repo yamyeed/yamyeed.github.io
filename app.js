@@ -17,8 +17,11 @@
       skills: "Claude Skills",
       tools: "本地效率工具",
       featured: "Pinned",
+      portfolioNav: "交付作品集 / 简历 ↗",
+      portfolioUrl: "https://myportfolio.megai.top/",
       repoBtn: "GitHub 仓库 ↗",
       demoBtn: "在线 Demo ↗",
+      caseStudyBtn: "交付案例与验证 ↗",
       count: (n) => `显示 ${n} 个项目`,
       footer: "零构建纯静态页面 · 修改 projects.json 推送即自动更新",
       source: "页面源码 ↗",
@@ -34,8 +37,11 @@
       skills: "Claude Skills",
       tools: "Local Tools",
       featured: "Pinned",
+      portfolioNav: "Delivery Portfolio & CV ↗",
+      portfolioUrl: "https://myportfolio.megai.top/en/",
       repoBtn: "Repository ↗",
       demoBtn: "Live Demo ↗",
+      caseStudyBtn: "Case Study & Evidence ↗",
       count: (n) => `Showing ${n} projects`,
       footer: "Zero-build static site · Edit projects.json and push to update",
       source: "Site Source ↗",
@@ -63,6 +69,11 @@
 
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.getElementById("lang-toggle").textContent = state.lang === "zh" ? "EN" : "中文";
+    const portfolioNav = document.getElementById("portfolio-nav-link");
+    if (portfolioNav) {
+      portfolioNav.textContent = t.portfolioNav;
+      portfolioNav.href = t.portfolioUrl;
+    }
     document.getElementById("hero-eyebrow").textContent = t.eyebrow;
     document.getElementById("hero-tagline").textContent = profile.tagline[state.lang];
     document.getElementById("hero-bio").textContent = profile.bio[state.lang];
@@ -152,6 +163,16 @@
         demoLink.rel = "noopener noreferrer";
         demoLink.textContent = t.demoBtn;
         actions.appendChild(demoLink);
+      }
+
+      if (item.caseStudyUrl && item.caseStudyUrl[state.lang]) {
+        const caseLink = document.createElement("a");
+        caseLink.className = "card-link case";
+        caseLink.href = item.caseStudyUrl[state.lang];
+        caseLink.target = "_blank";
+        caseLink.rel = "noopener noreferrer";
+        caseLink.textContent = t.caseStudyBtn;
+        actions.appendChild(caseLink);
       }
 
       footer.append(tagsWrap, actions);
