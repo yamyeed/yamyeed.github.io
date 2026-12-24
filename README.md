@@ -3,7 +3,7 @@
 **Megan (`@yamyeed`) 开源项目目录 / Open Source Project Index**
 
 🌐 **Live Site**: [https://yamyeed.github.io](https://yamyeed.github.io)
-💼 **Delivery Portfolio & CV / 交付作品集与简历**: [https://myportfolio.megai.top](https://myportfolio.megai.top)
+💼 **Portfolio & CV / 作品集与简历**: [https://my-portfolio.megai.top](https://my-portfolio.megai.top)
 
 ---
 
