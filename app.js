@@ -70,6 +70,9 @@
 
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.getElementById("lang-toggle").textContent = state.lang === "zh" ? "EN" : "中文";
+    const agent = document.getElementById("agent-link");
+    agent.href = state.lang === "zh" ? "https://portfolio-vip.megai.top/" : "https://portfolio-vip.megai.top/en/?lang=en";
+    agent.textContent = state.lang === "zh" ? "Agent 开发作品集 ↗" : "Agent Engineering ↗";
     const delivery = document.getElementById("delivery-link");
     delivery.href = state.lang === "zh" ? "https://myportfolio.megai.top/" : "https://myportfolio.megai.top/en/?lang=en";
     delivery.textContent = state.lang === "zh" ? "AI 交付作品集 ↗" : "AI Delivery Portfolio ↗";
