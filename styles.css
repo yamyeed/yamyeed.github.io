@@ -244,6 +244,8 @@ body {
   padding-bottom: 64px;
 }
 
+.card[hidden] { display: none; }
+
 .card {
   display: flex;
   flex-direction: column;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Megan (yamyeed) — 语音交互与 Agent · 开源目录</title>
+  <title>Megan · 语音交互与 Agent 开源目录</title>
   <meta name="description" content="Portfolio of Megan (yamyeed): AI Agent / MCP Engineering, Claude Code Skills, and Local-first Productivity Tools.">
   <meta property="og:title" content="Megan · Speech &amp; AI Agents">
   <meta property="og:description" content="语音交互与 Agent 开源项目、评测和案例 · Code and benchmarks">
@@ -13,6 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
+  <noscript><style>.filter-pills, .icon-btn { display:none }</style></noscript>
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -28,7 +29,7 @@
         <a id="delivery-link" class="primary-link" href="https://myportfolio.megai.top/" target="_blank" rel="noopener noreferrer">AI 交付作品集 ↗</a>
         <a id="agent-link" class="primary-link" href="https://portfolio-vip.megai.top/" target="_blank" rel="noopener noreferrer">Agent 开发作品集 ↗</a>
         <button id="lang-toggle" class="icon-btn" type="button" aria-label="Switch language">EN</button>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">☀️</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">🌙</button>
         <a id="github-nav-link" class="primary-link" href="https://github.com/yamyeed" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
@@ -38,13 +39,13 @@
     <section class="hero">
       <p class="eyebrow" id="hero-eyebrow">OPEN SOURCE PORTFOLIO</p>
       <h1 id="hero-title">Megan <span class="muted">(@yamyeed)</span></h1>
-      <p class="hero-tagline" id="hero-tagline">语音交互、Agent 与开源工具</p>
-      <p class="hero-bio" id="hero-bio">从中英混合语音断句到发货审批，查看源码、评测对照和需要人工确认的环节。</p>
+      <p class="hero-tagline" id="hero-tagline" data-en="Speech, agents and open-source tools">语音交互、Agent 与开源工具</p>
+      <p class="hero-bio" id="hero-bio" data-en="Explore code, evaluation results and human review decisions, from bilingual transcription to shipping approvals.">从中英混合语音断句到发货审批，查看源码、评测对照和需要人工确认的环节。</p>
 
       <div class="hero-metrics">
         <div class="metric">
           <span class="metric-value" id="metric-repos">9</span>
-          <span class="metric-label" id="metric-repos-label">开源项目</span>
+          <span class="metric-label" id="metric-repos-label">精选开源项目</span>
         </div>
         <div class="metric">
           <span class="metric-value">3</span>
@@ -58,22 +59,149 @@
     </section>
 
     <section class="filters-bar" aria-label="Project categories">
-      <div class="filter-pills" role="tablist">
+      <div class="filter-pills" role="group" aria-label="Filter projects">
         <button class="pill active" type="button" data-category="all" id="filter-all">全部</button>
         <button class="pill" type="button" data-category="agent" id="filter-agent">AI Agent &amp; MCP</button>
         <button class="pill" type="button" data-category="skills" id="filter-skills">Claude Skills</button>
         <button class="pill" type="button" data-category="tools" id="filter-tools">本地效率工具</button>
       </div>
-      <span class="result-count" id="result-count"></span>
+      <span class="result-count" id="result-count">显示 9 个项目</span>
     </section>
 
-    <section class="projects-grid" id="projects-grid" aria-live="polite"></section>
+    <section class="projects-grid" id="projects-grid" aria-live="polite">
+      <article class="card" data-category="agent">
+        <div>
+          <div class="card-top">
+            <span class="category-badge" data-en="AI Agent &amp; MCP">AI Agent &amp; MCP</span><span class="featured-badge">Pinned</span>
+          </div>
+          <h2 class="card-title" data-en="MCP Orchestrator Demo">MCP Orchestrator Demo</h2>
+          <p class="card-summary" data-en="Minimal multi-agent MCP harness with 3 isolated MCP servers, deterministic release authority (approve / needs_human / reject), and 12 invariant tests.">最小可运行多智能体 Harness：3 个隔离 MCP Server + 确定性规则放行层（approve / needs_human / reject）+ 12 项不变量测试，将事实检索与放行权限彻底解耦。</p>
+          <div class="card-highlight" data-en="Deterministic policy authority + persistent human approval queue">模型负责取事实与解释，放行权归确定性规则层</div>
+        </div>
+        <div>
+          <div class="card-tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">Multi-Agent</span><span class="tag">Pytest CI</span></div>
+          <div class="card-actions"><a class="card-link" href="https://github.com/yamyeed/mcp-orchestrator-demo" target="_blank" rel="noopener noreferrer" data-en="Repository ↗">GitHub 仓库 ↗</a><a class="card-link case" href="https://my-portfolio.megai.top/evidence/mcp-server.html?lang=zh" data-en-href="https://my-portfolio.megai.top/en/evidence/mcp-server.html?lang=en" target="_blank" rel="noopener noreferrer" data-en="Case Study &amp; Evidence ↗">案例与验证 ↗</a></div>
+        </div>
+      </article>
+      <article class="card" data-category="agent">
+        <div>
+          <div class="card-top">
+            <span class="category-badge" data-en="AI Agent &amp; MCP">AI Agent &amp; MCP</span><span class="featured-badge">Pinned</span>
+          </div>
+          <h2 class="card-title" data-en="NL2SQL LangGraph Agent">NL2SQL LangGraph Agent</h2>
+          <p class="card-summary" data-en="Safe, observable NL2SQL agent built with LangGraph featuring SQL AST read-only guards, EXPLAIN cost checks, self-healing retries, and human-in-the-loop approval.">基于 LangGraph 的安全可观测 NL2SQL 智能体：包含 sqlglot AST 只读校验、EXPLAIN 查询成本拦截、3 次自愈重试环、高危 SQL 人工审批与 JSONL 审计日志。</p>
+          <div class="card-highlight" data-en="SQL AST Guard + EXPLAIN Cost Check + Retry Loop">AST 只读防护 + EXPLAIN 拦截 + Human-in-the-loop</div>
+        </div>
+        <div>
+          <div class="card-tags"><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">SQL</span><span class="tag">sqlglot</span></div>
+          <div class="card-actions"><a class="card-link" href="https://github.com/yamyeed/nl2sql-langgraph-agent" target="_blank" rel="noopener noreferrer" data-en="Repository ↗">GitHub 仓库 ↗</a><a class="card-link case" href="https://my-portfolio.megai.top/evidence/text2sql-agent.html?lang=zh" data-en-href="https://my-portfolio.megai.top/en/evidence/text2sql-agent.html?lang=en" target="_blank" rel="noopener noreferrer" data-en="Case Study &amp; Evidence ↗">案例与验证 ↗</a></div>
+        </div>
+      </article>
+      <article class="card" data-category="agent">
+        <div>
+          <div class="card-top">
+            <span class="category-badge" data-en="AI Agent &amp; MCP">AI Agent &amp; MCP</span><span class="featured-badge">Pinned</span>
+          </div>
+          <h2 class="card-title" data-en="AI Reading Coach">AI 带读教练 (AI Reading Coach)</h2>
+          <p class="card-summary" data-en="Personalized technical book reading coach with chapter triage, 15-minute daily briefs, concept cards, local persistence, optional Agent HTTP adapter, and 36 Vitest unit tests.">按读者画像对技术书籍做个性化章节裁剪与 15 分钟每日领读的 Web 应用。支持多书书架、流式生成、概念卡片抽取与深浅主题切换，自带 36 个 Vitest 单测。</p>
+          <div class="card-highlight" data-en="Protocol-based Agent Adapter + Offline Engine + 36 Tests">协议化 Agent 接入 + 离线本地引擎 + 36 项单测</div>
+        </div>
+        <div>
+          <div class="card-tags"><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Vitest</span></div>
+          <div class="card-actions"><a class="card-link" href="https://github.com/yamyeed/ai-reading-coach" target="_blank" rel="noopener noreferrer" data-en="Repository ↗">GitHub 仓库 ↗</a></div>
+        </div>
+      </article>
+      <article class="card" data-category="tools">
+        <div>
+          <div class="card-top">
+            <span class="category-badge" data-en="Local Tool">本地工具</span><span class="featured-badge">Pinned</span>
+          </div>
+          <h2 class="card-title" data-en="Video to Subtitles">Video to Subtitles</h2>
+          <p class="card-summary" data-en="On 60,000 Chinese characters, 93% of segment gaps measured 0.00s. Merge 30-second windows by language, retranscribe, then use word timing and two punctuation guards.">6 万字素材实测，段级 93% 接缝为 0.00s。每 30 秒检测语种，合并同语种窗口重转，再用词级时间戳和双守卫补标点。</p>
+          <div class="card-highlight" data-en="One mark per 28 characters, one within-word split (0.09%). Includes a REPAIRS / FLAGS review list.">每 28 字 1 标点，词内误切仅 1 处（0.09%）。附 REPAIRS / FLAGS 校对清单。</div>
+        </div>
+        <div>
+          <div class="card-tags"><span class="tag">Python</span><span class="tag">mlx-whisper</span><span class="tag">Apple Silicon</span><span class="tag">ASR</span></div>
+          <div class="card-actions"><a class="card-link" href="https://github.com/yamyeed/video-to-subtitles" target="_blank" rel="noopener noreferrer" data-en="Repository ↗">GitHub 仓库 ↗</a><a class="card-link case" href="https://my-portfolio.megai.top/evidence/video-to-subtitles.html?lang=zh" data-en-href="https://my-portfolio.megai.top/en/evidence/video-to-subtitles.html?lang=en" target="_blank" rel="noopener noreferrer" data-en="Case Study &amp; Evidence ↗">案例与验证 ↗</a></div>
+        </div>
+      </article>
+      <article class="card" data-category="skills">
+        <div>
+          <div class="card-top">
+            <span class="category-badge" data-en="Claude Skill">Claude Skill</span><span class="featured-badge">Pinned</span>
+          </div>
+          <h2 class="card-title" data-en="WeRead AI Brain">WeRead AI Brain（微信读书阅读外脑）</h2>
+          <p class="card-summary" data-en="WeChat Read AI companion combining an official API collector, interactive analytics dashboard (12-week heatmap, 24h brainwave, WeRead-MBTI), and AI knowledge synthesis.">将微信读书官方接口数据转化为 12 周打卡热力图、24h 阅读脑波、WeRead-MBTI 阅读灵魂卡片与 AI 认知盲区诊断的 Claude Code Skill + 可视化看板。</p>
+          <div class="card-highlight" data-en="Includes live interactive dashboard preview">附带在线交互式数据看板 Demo</div>
+        </div>
+        <div>
+          <div class="card-tags"><span class="tag">Claude Code Skill</span><span class="tag">Dashboard</span><span class="tag">HTML/JS</span><span class="tag">WeRead</span></div>
+          <div class="card-actions"><a class="card-link" href="https://github.com/yamyeed/weread-ai-brain" target="_blank" rel="noopener noreferrer" data-en="Repository ↗">GitHub 仓库 ↗</a><a class="card-link demo" href="https://yamyeed.github.io/weread-ai-brain/" target="_blank" rel="noopener noreferrer" data-en="Live Demo ↗">在线 Demo ↗</a></div>
+        </div>
+      </article>
+      <article class="card" data-category="tools">
+        <div>
+          <div class="card-top">
+            <span class="category-badge" data-en="Local Tool">本地工具</span><span class="featured-badge">Pinned</span>
+          </div>
+          <h2 class="card-title" data-en="GWY Photo Tool for Mac">国考「照片处理工具」Mac 方案</h2>
+          <p class="card-summary" data-en="Run the official Windows civil-service exam photo verification tool natively on Apple Silicon Macs via Wine 11 without a VM.">在 Apple Silicon Mac 上通过 Wine 11 原生运行国考官方 Windows 照片审核工具，免虚拟机免 Windows，提供一键自动化脚本与离线整包。</p>
+          <div class="card-highlight" data-en="Verified on macOS + SHA-256 checksummed official binary">macOS 实测通过 + 官方 CDN SHA-256 校验</div>
+        </div>
+        <div>
+          <div class="card-tags"><span class="tag">Shell</span><span class="tag">macOS</span><span class="tag">Wine 11</span><span class="tag">Apple Silicon</span></div>
+          <div class="card-actions"><a class="card-link" href="https://github.com/yamyeed/gwy-photo-tool-mac" target="_blank" rel="noopener noreferrer" data-en="Repository ↗">GitHub 仓库 ↗</a></div>
+        </div>
+      </article>
+      <article class="card" data-category="agent">
+        <div>
+          <div class="card-top">
+            <span class="category-badge" data-en="AI Agent &amp; MCP">AI Agent &amp; MCP</span>
+          </div>
+          <h2 class="card-title" data-en="Deskbot Interaction">Deskbot Interaction</h2>
+          <p class="card-summary" data-en="SDK-decoupled desktop robot assistant interaction state machine with ports abstraction, gesture enablement guards, and explicit confirmation gates.">桌面智能助手交互管理骨架：基于 Ports &amp; Adapters 解耦业务能力，内置手势使能守卫与日程写回显式确认状态机。</p>
+          <div class="card-highlight" data-en="Zero-dependency state machine + explicit confirmation gate">零外部依赖状态机 + 显式写回确认边界</div>
+        </div>
+        <div>
+          <div class="card-tags"><span class="tag">Python</span><span class="tag">Robotics</span><span class="tag">State Machine</span><span class="tag">Unittest CI</span></div>
+          <div class="card-actions"><a class="card-link" href="https://github.com/yamyeed/deskbot-interaction" target="_blank" rel="noopener noreferrer" data-en="Repository ↗">GitHub 仓库 ↗</a></div>
+        </div>
+      </article>
+      <article class="card" data-category="skills">
+        <div>
+          <div class="card-top">
+            <span class="category-badge" data-en="Claude Skill">Claude Skill</span>
+          </div>
+          <h2 class="card-title" data-en="Shutong Learning Skill">AI 书童 (Shutong Skill)</h2>
+          <p class="card-summary" data-en="A Claude Code personal study companion skill for bookshelf tracking, Socratic Q&amp;A, mock quizzes, writing assistance, and local Obsidian knowledge capture.">面向 Claude Code 的私人学习陪伴 Skill：覆盖书架管理、伴读答疑、模拟出题考试、文书代笔与情报收集，全部沉淀至本地 Obsidian。</p>
+          <div class="card-highlight" data-en="Local-first Obsidian vault integration">全量本地 Obsidian 存储，零外部绑定</div>
+        </div>
+        <div>
+          <div class="card-tags"><span class="tag">Claude Code Skill</span><span class="tag">Obsidian</span><span class="tag">Learning</span></div>
+          <div class="card-actions"><a class="card-link" href="https://github.com/yamyeed/shutong.skill" target="_blank" rel="noopener noreferrer" data-en="Repository ↗">GitHub 仓库 ↗</a></div>
+        </div>
+      </article>
+      <article class="card" data-category="skills">
+        <div>
+          <div class="card-top">
+            <span class="category-badge" data-en="Claude Skill">Claude Skill</span>
+          </div>
+          <h2 class="card-title" data-en="Nutrition Advisor Skill">科学营养顾问 Skill</h2>
+          <p class="card-summary" data-en="Zero-dependency, single-file Claude Code skill covering BMR/TDEE calculations, cycle-aware nutrition, intermittent fasting, and meal planning. Sample calorie estimates specify portions and 15–25 g of cooking oil.">零依赖单文件 Claude Code 营养学 Skill：涵盖 BMR/TDEE 代谢计算、生理周期五阶段动态热量调整、间歇性断食与餐食模板。示例热量注明分量与用油假设（15–25 g）。</p>
+          <div class="card-highlight" data-en="Zero-dependency single-file skill">零依赖单文件 SKILL.md</div>
+        </div>
+        <div>
+          <div class="card-tags"><span class="tag">Claude Code Skill</span><span class="tag">Nutrition</span><span class="tag">Prompt Design</span></div>
+          <div class="card-actions"><a class="card-link" href="https://github.com/yamyeed/nutrition-advisor" target="_blank" rel="noopener noreferrer" data-en="Repository ↗">GitHub 仓库 ↗</a></div>
+        </div>
+      </article>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p id="footer-note">Built with zero-dependency static HTML/CSS/JS · Hosted on GitHub Pages</p>
-      <a href="https://github.com/yamyeed/yamyeed.github.io" target="_blank" rel="noopener noreferrer" id="footer-source">Source ↗</a>
+      <p id="footer-note">Megan · 开源项目目录</p>
+      <a href="https://github.com/yamyeed/yamyeed.github.io" target="_blank" rel="noopener noreferrer" id="footer-source">页面源码 ↗</a>
     </div>
   </footer>
 

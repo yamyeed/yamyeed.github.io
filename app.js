@@ -1,10 +1,17 @@
 (() => {
+  // Embedded browsers can block storage. Controls still work for this visit.
+  function preference(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, value);
+    } catch { /* optional persistence */ }
+  }
+
   const lang = new URLSearchParams(location.search).get("lang");
   const state = {
-    lang: ["zh", "en"].includes(lang) ? lang : localStorage.getItem("portfolio_lang") || "zh",
-    theme: localStorage.getItem("portfolio_theme") || "light",
+    lang: ["zh", "en"].includes(lang) ? lang : preference("portfolio_lang") || "zh",
+    theme: preference("portfolio_theme") || "light",
     category: "all",
-    data: null,
   };
 
   const I18N = {
@@ -17,16 +24,11 @@
       agent: "AI Agent & MCP",
       skills: "Claude Skills",
       tools: "本地效率工具",
-      featured: "Pinned",
       portfolioNav: "AI 产品作品集 ↗",
       portfolioUrl: "https://my-portfolio.megai.top/",
-      repoBtn: "GitHub 仓库 ↗",
-      demoBtn: "在线 Demo ↗",
-      caseStudyBtn: "案例与验证 ↗",
       count: (n) => `显示 ${n} 个项目`,
       footer: "Megan · 开源项目目录",
       source: "页面源码 ↗",
-      loadError: "项目清单加载失败，请稍后刷新重试。",
     },
     en: {
       eyebrow: "OPEN SOURCE PORTFOLIO",
@@ -37,36 +39,35 @@
       agent: "AI Agent & MCP",
       skills: "Claude Skills",
       tools: "Local Tools",
-      featured: "Pinned",
       portfolioNav: "AI Product Portfolio ↗",
       portfolioUrl: "https://my-portfolio.megai.top/en/",
-      repoBtn: "Repository ↗",
-      demoBtn: "Live Demo ↗",
-      caseStudyBtn: "Case Study & Evidence ↗",
       count: (n) => `Showing ${n} projects`,
       footer: "Megan · Open-source projects",
       source: "Site Source ↗",
-      loadError: "Failed to load projects.json. Please refresh.",
     },
   };
 
-  const CATEGORY_LABELS = {
-    zh: { agent: "AI Agent & MCP", skills: "Claude Skill", tools: "本地工具" },
-    en: { agent: "AI Agent & MCP", skills: "Claude Skill", tools: "Local Tool" },
-  };
+  const cards = [...document.querySelectorAll("#projects-grid .card")];
+  const localized = [...document.querySelectorAll("[data-en]")].map(node => ({
+    node, zh: node.textContent, zhHref: node.getAttribute("href"),
+  }));
 
   function applyTheme(theme) {
     state.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("portfolio_theme", theme);
+    preference("portfolio_theme", theme);
     const btn = document.getElementById("theme-toggle");
     if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
   }
 
   function render() {
-    if (!state.data) return;
     const t = I18N[state.lang];
-    const { profile, projects } = state.data;
+    const english = state.lang === "en";
+    for (const { node, zh, zhHref } of localized) {
+      const text = english ? node.dataset.en : zh;
+      if (node.textContent !== text) node.textContent = text;
+      if (node.dataset.enHref) node.href = english ? node.dataset.enHref : zhHref;
+    }
 
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.getElementById("lang-toggle").textContent = state.lang === "zh" ? "EN" : "中文";
@@ -83,9 +84,6 @@
       portfolioNav.href = t.portfolioUrl;
     }
     document.getElementById("hero-eyebrow").textContent = t.eyebrow;
-    document.getElementById("hero-tagline").textContent = profile.tagline[state.lang];
-    document.getElementById("hero-bio").textContent = profile.bio[state.lang];
-    document.getElementById("metric-repos").textContent = String(projects.length);
     document.getElementById("metric-repos-label").textContent = t.reposLabel;
     document.getElementById("metric-focus-label").textContent = t.focusLabel;
     document.getElementById("metric-license-label").textContent = t.licenseLabel;
@@ -97,99 +95,23 @@
     document.getElementById("footer-note").textContent = t.footer;
     document.getElementById("footer-source").textContent = t.source;
 
-    const visible = state.category === "all"
-      ? projects
-      : projects.filter((p) => p.category === state.category);
-
-    document.getElementById("result-count").textContent = t.count(visible.length);
-
-    const grid = document.getElementById("projects-grid");
-    grid.replaceChildren();
-
-    for (const item of visible) {
-      const card = document.createElement("article");
-      card.className = "card";
-
-      const body = document.createElement("div");
-
-      const top = document.createElement("div");
-      top.className = "card-top";
-
-      const catBadge = document.createElement("span");
-      catBadge.className = "category-badge";
-      catBadge.textContent = CATEGORY_LABELS[state.lang][item.category] || item.category;
-      top.appendChild(catBadge);
-
-      if (item.featured) {
-        const feat = document.createElement("span");
-        feat.className = "featured-badge";
-        feat.textContent = t.featured;
-        top.appendChild(feat);
-      }
-
-      const title = document.createElement("h2");
-      title.className = "card-title";
-      title.textContent = item.title[state.lang];
-
-      const summary = document.createElement("p");
-      summary.className = "card-summary";
-      summary.textContent = item.summary[state.lang];
-
-      const highlight = document.createElement("div");
-      highlight.className = "card-highlight";
-      highlight.textContent = item.highlight[state.lang];
-
-      body.append(top, title, summary, highlight);
-
-      const footer = document.createElement("div");
-
-      const tagsWrap = document.createElement("div");
-      tagsWrap.className = "card-tags";
-      for (const tagText of item.tags) {
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = tagText;
-        tagsWrap.appendChild(tag);
-      }
-
-      const actions = document.createElement("div");
-      actions.className = "card-actions";
-
-      const repoLink = document.createElement("a");
-      repoLink.className = "card-link";
-      repoLink.href = item.repoUrl;
-      repoLink.target = "_blank";
-      repoLink.rel = "noopener noreferrer";
-      repoLink.textContent = t.repoBtn;
-      actions.appendChild(repoLink);
-
-      if (item.demoUrl) {
-        const demoLink = document.createElement("a");
-        demoLink.className = "card-link demo";
-        demoLink.href = item.demoUrl;
-        demoLink.target = "_blank";
-        demoLink.rel = "noopener noreferrer";
-        demoLink.textContent = t.demoBtn;
-        actions.appendChild(demoLink);
-      }
-
-      if (item.caseStudyUrl && item.caseStudyUrl[state.lang]) {
-        const caseLink = document.createElement("a");
-        caseLink.className = "card-link case";
-        caseLink.href = item.caseStudyUrl[state.lang];
-        caseLink.target = "_blank";
-        caseLink.rel = "noopener noreferrer";
-        caseLink.textContent = t.caseStudyBtn;
-        actions.appendChild(caseLink);
-      }
-
-      footer.append(tagsWrap, actions);
-      card.append(body, footer);
-      grid.appendChild(card);
-    }
+    updateFilter();
   }
 
-  async function init() {
+  function updateFilter() {
+    for (const card of cards) {
+      card.hidden = state.category !== "all" && card.dataset.category !== state.category;
+    }
+    for (const pill of document.querySelectorAll(".pill")) {
+      const selected = pill.dataset.category === state.category;
+      pill.classList.toggle("active", selected);
+      pill.setAttribute("aria-pressed", String(selected));
+    }
+    const visible = cards.filter(card => !card.hidden).length;
+    document.getElementById("result-count").textContent = I18N[state.lang].count(visible);
+  }
+
+  function init() {
     applyTheme(state.theme);
 
     document.getElementById("theme-toggle").addEventListener("click", () => {
@@ -199,33 +121,19 @@
     document.getElementById("lang-toggle").addEventListener("click", () => {
       state.lang = state.lang === "zh" ? "en" : "zh";
       history.replaceState(null, "", "?lang=" + state.lang);
-      localStorage.setItem("portfolio_lang", state.lang);
+      preference("portfolio_lang", state.lang);
       render();
     });
 
     for (const pill of document.querySelectorAll(".pill")) {
       pill.addEventListener("click", () => {
-        document.querySelectorAll(".pill").forEach((el) => el.classList.remove("active"));
-        pill.classList.add("active");
         state.category = pill.dataset.category || "all";
-        render();
+        updateFilter();
       });
     }
 
-    try {
-      const resp = await fetch("projects.json");
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      state.data = await resp.json();
-      render();
-    } catch (err) {
-      const grid = document.getElementById("projects-grid");
-      const msg = document.createElement("p");
-      msg.className = "card-summary";
-      msg.textContent = I18N[state.lang].loadError;
-      grid.replaceChildren(msg);
-      console.error(err);
-    }
+    render();
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  init();
 })();
