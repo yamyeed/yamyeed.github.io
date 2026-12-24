@@ -1,7 +1,8 @@
 (() => {
+  const lang = new URLSearchParams(location.search).get("lang");
   const state = {
-    lang: localStorage.getItem("portfolio_lang") || "zh",
-    theme: localStorage.getItem("portfolio_theme") || "dark",
+    lang: ["zh", "en"].includes(lang) ? lang : localStorage.getItem("portfolio_lang") || "zh",
+    theme: localStorage.getItem("portfolio_theme") || "light",
     category: "all",
     data: null,
   };
@@ -17,13 +18,13 @@
       skills: "Claude Skills",
       tools: "本地效率工具",
       featured: "Pinned",
-      portfolioNav: "作品集 / 简历 ↗",
+      portfolioNav: "AI 产品作品集 ↗",
       portfolioUrl: "https://my-portfolio.megai.top/",
       repoBtn: "GitHub 仓库 ↗",
       demoBtn: "在线 Demo ↗",
-      caseStudyBtn: "交付案例与验证 ↗",
+      caseStudyBtn: "案例与验证 ↗",
       count: (n) => `显示 ${n} 个项目`,
-      footer: "零构建纯静态页面 · 修改 projects.json 推送即自动更新",
+      footer: "Megan · 开源项目目录",
       source: "页面源码 ↗",
       loadError: "项目清单加载失败，请稍后刷新重试。",
     },
@@ -37,13 +38,13 @@
       skills: "Claude Skills",
       tools: "Local Tools",
       featured: "Pinned",
-      portfolioNav: "Portfolio & CV ↗",
+      portfolioNav: "AI Product Portfolio ↗",
       portfolioUrl: "https://my-portfolio.megai.top/en/",
       repoBtn: "Repository ↗",
       demoBtn: "Live Demo ↗",
       caseStudyBtn: "Case Study & Evidence ↗",
       count: (n) => `Showing ${n} projects`,
-      footer: "Zero-build static site · Edit projects.json and push to update",
+      footer: "Megan · Open-source projects",
       source: "Site Source ↗",
       loadError: "Failed to load projects.json. Please refresh.",
     },
@@ -69,6 +70,10 @@
 
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.getElementById("lang-toggle").textContent = state.lang === "zh" ? "EN" : "中文";
+    const delivery = document.getElementById("delivery-link");
+    delivery.href = state.lang === "zh" ? "https://myportfolio.megai.top/" : "https://myportfolio.megai.top/en/?lang=en";
+    delivery.textContent = state.lang === "zh" ? "AI 交付作品集 ↗" : "AI Delivery Portfolio ↗";
+    document.title = state.lang === "zh" ? "Megan · 语音交互与 Agent 开源目录" : "Megan · Speech and AI Agent Projects";
     const portfolioNav = document.getElementById("portfolio-nav-link");
     if (portfolioNav) {
       portfolioNav.textContent = t.portfolioNav;
@@ -190,6 +195,7 @@
 
     document.getElementById("lang-toggle").addEventListener("click", () => {
       state.lang = state.lang === "zh" ? "en" : "zh";
+      history.replaceState(null, "", "?lang=" + state.lang);
       localStorage.setItem("portfolio_lang", state.lang);
       render();
     });

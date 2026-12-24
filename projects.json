@@ -4,12 +4,12 @@
     "handle": "yamyeed",
     "githubUrl": "https://github.com/yamyeed",
     "tagline": {
-      "zh": "AI 应用交付工程师 · 开源项目与代码目录",
-      "en": "AI Application Delivery Engineer · Open Source Projects & Code"
+      "zh": "语音交互、Agent 与开源工具",
+      "en": "Speech, agents and open-source tools"
     },
     "bio": {
-      "zh": "主站 my-portfolio.megai.top 展示 AI 产品与有偿交付案例、评测证据与简历；这里集中收录我的公开源码仓库、AI Agent 护栏原型、Claude Code Skills 与本地效率工具。",
-      "en": "Main site my-portfolio.megai.top covers AI product and paid delivery cases, evaluation evidence, and CV; this index curates my public repositories, AI agent guardrails, Claude Code Skills, and local-first tools."
+      "zh": "从中英混合语音断句到发货审批，查看源码、评测对照和需要人工确认的环节。",
+      "en": "Explore code, evaluation results and human review decisions, from bilingual transcription to shipping approvals."
     }
   },
   "projects": [
@@ -33,7 +33,7 @@
       "repoUrl": "https://github.com/yamyeed/mcp-orchestrator-demo",
       "caseStudyUrl": {
         "zh": "https://my-portfolio.megai.top/evidence/mcp-server.html?lang=zh",
-        "en": "https://my-portfolio.megai.top/evidence/mcp-server.html?lang=en"
+        "en": "https://my-portfolio.megai.top/en/evidence/mcp-server.html?lang=en"
       }
     },
     {
@@ -56,7 +56,7 @@
       "repoUrl": "https://github.com/yamyeed/nl2sql-langgraph-agent",
       "caseStudyUrl": {
         "zh": "https://my-portfolio.megai.top/evidence/text2sql-agent.html?lang=zh",
-        "en": "https://my-portfolio.megai.top/evidence/text2sql-agent.html?lang=en"
+        "en": "https://my-portfolio.megai.top/en/evidence/text2sql-agent.html?lang=en"
       }
     },
     {
@@ -87,14 +87,18 @@
         "en": "Video to Subtitles"
       },
       "summary": {
-        "zh": "面向中文长内容的本地优先音视频转字幕与文稿管线（Apple Silicon）：30s 分窗语种检测解决中英混杂误判，词级时间戳 + 双守卫补标点与幻觉过滤。",
-        "en": "Local-first video/audio to subtitle & transcript pipeline on Apple Silicon: chunked mixed-language mlx-whisper ASR, word-timestamp punctuation restoration, and hallucination filtering."
+        "zh": "6 万字素材实测，段级 93% 接缝为 0.00s。每 30 秒检测语种，合并同语种窗口重转，再用词级时间戳和双守卫补标点。",
+        "en": "On 60,000 Chinese characters, 93% of segment gaps measured 0.00s. Merge 30-second windows by language, retranscribe, then use word timing and two punctuation guards."
       },
       "highlight": {
-        "zh": "分窗语种重转 + 词级停顿补标点 + 校对清单",
-        "en": "Mixed-language chunked ASR + Word-timestamp punctuation"
+        "zh": "每 28 字 1 标点，词内误切仅 1 处（0.09%）。附 REPAIRS / FLAGS 校对清单。",
+        "en": "One mark per 28 characters, one within-word split (0.09%). Includes a REPAIRS / FLAGS review list."
       },
       "tags": ["Python", "mlx-whisper", "Apple Silicon", "ASR"],
+      "caseStudyUrl": {
+        "zh": "https://my-portfolio.megai.top/evidence/video-to-subtitles.html?lang=zh",
+        "en": "https://my-portfolio.megai.top/en/evidence/video-to-subtitles.html?lang=en"
+      },
       "repoUrl": "https://github.com/yamyeed/video-to-subtitles"
     },
     {
@@ -183,8 +187,8 @@
         "en": "Nutrition Advisor Skill"
       },
       "summary": {
-        "zh": "零依赖单文件 Claude Code 营养学 Skill：涵盖 BMR/TDEE 代谢计算、生理周期五阶段动态热量调整、间歇性断食与餐食模板。",
-        "en": "Zero-dependency, single-file Claude Code skill covering BMR/TDEE calculations, cycle-aware nutrition, intermittent fasting, and meal planning."
+        "zh": "零依赖单文件 Claude Code 营养学 Skill：涵盖 BMR/TDEE 代谢计算、生理周期五阶段动态热量调整、间歇性断食与餐食模板。示例热量注明分量与用油假设（15–25 g）。",
+        "en": "Zero-dependency, single-file Claude Code skill covering BMR/TDEE calculations, cycle-aware nutrition, intermittent fasting, and meal planning. Sample calorie estimates specify portions and 15–25 g of cooking oil."
       },
       "highlight": {
         "zh": "零依赖单文件 SKILL.md",
